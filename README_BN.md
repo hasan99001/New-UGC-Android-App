@@ -1,24 +1,15 @@
-# Unique Gadget Collection (UGC) — Android Studio Project
+# Unique Gadget Collection (UGC) — Orange Edition
 
-এই প্রজেক্টটি আপনার দেওয়া সর্বশেষ UGC HTML অ্যাপকে Android WebView অ্যাপের মধ্যে চালানোর জন্য তৈরি। কমলা-ক্রিম 3D UI, এমবেডেড UGC লোগো, পণ্য/স্টক, বিক্রি/মেমো, কাস্টমার ফোন-ঠিকানা, কাস্টমার বকেয়া, ব্যাকআপ/রিস্টোর UI এবং 58mm/80mm/A4 কাগজের সেটিং মূল HTML থেকে রাখা হয়েছে।
+এটি আপনার দেওয়া Android WebView দোকান-ম্যানেজমেন্ট অ্যাপের আপডেটেড সোর্স প্রজেক্ট। বিদ্যমান পণ্য/স্টক, বিক্রি, কাস্টমার, বকেয়া, মেমো, রিপোর্ট, প্রিন্টার এবং JSON ব্যাকআপ/রিস্টোর ফিচার রেখে মোবাইল UI-তে কমলা-সোনালি/ক্রিম থিম, কার্ড, দ্রুত অ্যাকশন ও নিচের ৪-আইটেম নেভিগেশন যোগ করা হয়েছে।
 
-## Android Studio দিয়ে চালানো
-1. কম্পিউটারে Android Studio (SDK 35 সহ) ইনস্টল করুন।
-2. Android Studio → Open → এই ফোল্ডার `UGC_Android_Studio_Project` নির্বাচন করুন।
-3. Gradle Sync শেষ হলে Build → Build APK(s) নির্বাচন করুন।
-4. APK তৈরি হলে Android Studio-এর Build output থেকে APK নিন এবং নিজের ফোনে ইনস্টল করুন।
+## Build
+1. Android Studio-তে প্রজেক্ট ফোল্ডার Open করুন।
+2. Gradle Sync শেষ হলে Build → Build APK(s) চাপুন।
+3. `app/build/outputs/apk/debug/app-debug.apk` ফাইল ফোনে ইনস্টল করুন।
 
-## Bluetooth প্রিন্টার
-- ফোনের Settings → Bluetooth থেকে প্রিন্টার Pair করুন।
-- অ্যাপের Printer → Connect Printer থেকে Pair করা ডিভাইস নির্বাচন করুন।
-- Native SPP/ESC-POS সংযোগের প্রাথমিক কোড যুক্ত আছে। প্রিন্টারের মডেল না জানা পর্যন্ত সব প্রিন্টারে সামঞ্জস্য নিশ্চিত করা যায় না।
-- বাংলা অক্ষর প্রিন্ট হওয়া নির্ভর করবে প্রিন্টারের firmware/code page-এর ওপর। কিছু মডেলে বাংলা ঠিকভাবে নাও আসতে পারে।
-- A4 প্রিন্টের জন্য Android system print/PDF পথ আলাদা করে সম্পূর্ণ করতে হবে; এই সংস্করণে 58/80mm Bluetooth পথের প্রাথমিক সংযোগ আছে।
-
-## গুরুত্বপূর্ণ অসম্পূর্ণ বিষয়
-- এই পরিবেশে Android SDK/Gradle build tool নেই, তাই এখানে APK compile ও বাস্তব ফোনে পরীক্ষা করা সম্ভব হয়নি। এটি Android Studio source project, তৈরি APK নয়।
-- Google Drive sign-in/OAuth ও Drive backup এখনো সংযুক্ত করা হয়নি।
-- HTML-এর Backup/Restore অংশ JSON ফাইলের UI হিসেবে আছে; Android file picker এবং automatic daily backup workflow চূড়ান্ত করতে হবে।
-- Login screen-এর বর্তমান HTML আচরণকে production-grade secure authentication হিসেবে ধরা যাবে না।
-
-কোনো বাস্তব দোকানের ডেটা ব্যবহারের আগে test data দিয়ে বিক্রি, বকেয়া, restore এবং printer পরীক্ষা করুন।
+## গুরুত্বপূর্ণ সীমাবদ্ধতা
+- এই পরিবেশে Android SDK/Gradle build চালিয়ে APK তৈরি বা বাস্তব ফোনে পরীক্ষা করা যায়নি।
+- UI-টি আপনার দেওয়া রেফারেন্সের কমলা/ক্রিম ভিজ্যুয়াল ভাষা অনুসরণ করে; তবে আপনার আসল অ্যাপটি দোকান-ম্যানেজমেন্ট অ্যাপ, তাই রেফারেন্সের consumer shopping app-এর wishlist/product category/product detail/cart screen হুবহু নয়।
+- Google Drive OAuth/automatic sync যুক্ত নয়; ক্লাউড ব্যাকআপে Android document picker দিয়ে JSON ফাইল সংরক্ষণ হয়।
+- Bluetooth printer compatibility প্রিন্টারের মডেল/firmware অনুযায়ী পরীক্ষা করতে হবে।
+- প্রথমবার চালু হলে অ্যাডমিন পাসওয়ার্ড সেট করুন।
